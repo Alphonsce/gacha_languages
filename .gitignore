@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local orchestration and Android build products
+.omx/
+.omx-state-locks/
+.omx-state-locks.identity.json
+.gradle/
+build/
+local.properties
+*.apk
+.DS_Store
