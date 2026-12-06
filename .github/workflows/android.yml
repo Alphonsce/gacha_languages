@@ -22,3 +22,42 @@ jobs:
         with:
           name: nachtwache-debug
           path: android/build/nachtwache-debug.apk
+  device-smoke:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nachtwache-debug
+          path: apk
+      - name: Boot a virtual phone and exercise the installed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          "$tools/sdkmanager" "emulator" "platform-tools" "$image"
+          echo no | "$tools/avdmanager" create avd -n NightPatrol -k "$image" --device pixel_4
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          "$ANDROID_HOME/emulator/emulator" -avd NightPatrol -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect >emulator.log 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install apk/nachtwache-debug.apk
+          python3 scripts/android-device-check.py device.png
+      - name: Capture device diagnostics
+        if: failure()
+        run: |
+          timeout 10 adb logcat -d -t 300 >device-log.txt || true
+          timeout 10 adb exec-out screencap -p >device.png || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-device-evidence
+          path: |
+            device.png
+            emulator.log
+            device-log.txt
