@@ -6,10 +6,8 @@ const vocabulary = [
   ['my-name', 'Ich heiße {name}.', 'Меня зовут {name}.', 'My name is {name}.', 'Ich heiße Mira.'],
   ['i-am', 'Ich bin {name}.', 'Я — {name}.', 'I’m {name}.', 'Hallo! Ich bin Leo.'],
   ['name-du', 'Wie heißt du?', 'Как тебя зовут?', 'What’s your name? (informal)', 'Hallo! Wie heißt du?'],
-  ['name-sie', 'Wie heißen Sie?', 'Как Вас зовут?', 'What’s your name? (formal)', 'Ich heiße Mira. Wie heißen Sie?'],
   ['ich', 'ich', 'я', 'I', 'Ich bin Mira.'],
   ['du', 'du', 'ты', 'you (informal singular)', 'Wie heißt du?'],
-  ['sie', 'Sie', 'Вы (вежливо)', 'you (formal)', 'Wie heißen Sie?'],
   ['heissen', 'heißen', 'называться', 'to be called', 'Ich heiße Leo.'],
 ];
 export const entries = vocabulary.map(([id, de, ru, en, example]) => ({ id, de, ru, en, example }));
@@ -26,8 +24,7 @@ export const lessons = [
       options: [bi('Пришла и здоровается', 'Arriving and saying hello'), bi('Уходит и прощается', 'Leaving and saying goodbye')], correct: 1 }),
     step('m1-4', 'choice', 'hello', 'К воротам подошёл друг. Как его поприветствовать?', 'A friend arrives at the gate. How do you greet him?', {
       options: [bi('Hallo!', 'Hallo!'), bi('Tschüss!', 'Tschüss!')], correct: 0 }),
-    step('m1-5', 'type', 'bye', 'Друг уходит домой. Напишите короткое «пока».', 'Your friend is going home. Write a short “bye”.', {
-      answer: ['Tschüss!', 'Tschüss', 'Tschüs', 'Tschues', 'Tschuess'] }),
+    step('m1-5', 'speak', 'bye', 'Друг уходит домой. По желанию запишите своё «пока» и сравните с образцом.', 'Your friend is going home. If you like, record your goodbye and compare it with the model.'),
   ] },
   { id: 'm2', title: bi('Имя в журнале', 'A name in the journal'), steps: [
     step('m2-1', 'learn', 'my-name', 'Назовите своё имя по образцу. Ich heiße означает «меня зовут».', 'Give your name using the model. Ich heiße means “my name is”.'),
@@ -41,12 +38,9 @@ export const lessons = [
   ] },
   { id: 'm3', title: bi('Новый собеседник', 'A new partner'), steps: [
     step('m3-1', 'learn', 'name-du', 'В команде все на «ты». Послушайте вопрос с du.', 'The team uses informal du. Listen to the question.'),
-    step('m3-2', 'learn', 'name-sie', 'К новому посетителю здесь обращаются на «Вы»: Sie с большой буквы, глагол heißen.', 'Here the team uses formal Sie with a new visitor. Capitalize Sie and use heißen.', { voice: 1 }),
-    step('m3-3', 'listen', 'name-sie', 'Как к вам сейчас обратились?', 'Which form of address did you hear?', {
-      options: [bi('На «ты»', 'Informal'), bi('На «Вы»', 'Formal')], correct: 1 }),
     step('m3-4', 'tiles', 'name-du', 'Вы с курьером на «ты». Спросите имя.', 'You and the courier use du. Ask their name.', { tokens: ['Wie', 'heißt', 'du?'] }),
-    step('m3-5', 'type', 'name-sie', 'Спросите имя нового посетителя на «Вы».', 'Ask a new visitor their name using the formal address.', {
-      answer: ['Wie heißen Sie?', 'Wie heissen Sie?'] }),
+    step('m3-5', 'type', 'name-du', 'К команде присоединился новичок. Спросите, как его зовут, на «ты».', 'Someone new joins the team. Ask his name using du.', {
+      answer: ['Wie heißt du?', 'Wie heisst du?'] }),
     step('m3-6', 'listen', 'name-du', 'Вы в роли Миры. Послушайте другого дежурного и выберите ответ.', 'You are playing Mira. Listen to another guard and choose your reply.', {
       voice: 1, options: [bi('Tschüss!', 'Tschüss!'), bi('Ich bin Mira.', 'Ich bin Mira.')], correct: 1 }),
     step('m3-7', 'type', 'my-name', 'Теперь ответьте дежурному своим именем, полным предложением.', 'Now answer the guard in a full sentence with your own name.', {
