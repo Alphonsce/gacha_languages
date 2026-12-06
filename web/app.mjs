@@ -1,6 +1,6 @@
 import { lessons, entries } from './course.mjs';
 import { fresh, finishMission, review, finishDaily, pull, spendExp, battle } from './game.mjs';
-import { portrait, sprite } from './art.mjs';
+import { portrait, sprite, enemyArt } from './art.mjs';
 import { say, startRec, stopRec, playRec, stopAudio, cue } from './audio.mjs';
 
 const root = document.querySelector('#app'), key = 'nachtwache.v1';
@@ -30,7 +30,21 @@ function welcome(){ return `<section class="journal"><p class="eyebrow">NACHTWAC
 function journal(){ return `<section class="journal"><p class="eyebrow">01 / NACHTWACHE</p><h1>${t('Журнал смены','Shift journal')}</h1>${lessons.map((l,i)=>`<article class="card"><p class="eyebrow">A1 / 0${i+1}</p><h2>${esc(tr(l.title))}</h2>${btn('mission',s.run?.id===l.id?t('Продолжить','Resume'):s.completed.includes(l.id)?t('Повторить','Replay'):t('Начать','Start'),l.id,'primary',i>s.completed.length)}</article>`).join('')}</section>`; }
 function recorder(){ return `<div class="actions">${btn('rec',rec==='on'?t('Остановить запись','Stop recording'):t('Записать голос','Record voice'),'', 'secondary',rec==='pending')}${rec==='ready'?btn('play',t('Моя запись','My recording')):''}</div>${rec==='denied'?t('Микрофон недоступен. Можно продолжить без записи.','Microphone unavailable. Continue without recording.'):''}`; }
 function listen(){ return btn('listen',t('Прослушать','Listen'))+(audioError?`<p>${t('Немецкий голос недоступен.','German voice unavailable.')} ${page==='lesson'&&step()?.kind==='listen'?btn('skip',t('Пропустить аудирование','Skip listening')):''}</p>`:''); }
-function stage(){ const b=battle(s.party,s.run.index,s.levels); return `<div class="battle ${s.run.done?'active':''}"><span class="chip">${t('Волна','Wave')} ${b.wave}</span>${s.party.map(id=>`<img class="ally ${id===b.actor?'acting':''}" src="${sprite(id,s.avatar)}" alt="${esc(label(id))}">`).join('')}<img class="hound" src="./art/hound.svg" alt="${t('Демоническая гончая','Rift hound')}"><span class="hit ${b.action}" aria-hidden="true"></span></div>`; }
+function stage() {
+  const turn = battle(s.party, s.run.index, s.levels);
+  const foe = enemyArt(s.run.id, turn.wave);
+  const allies = s.party.map(id => `<span class="fighter${id===turn.actor?' acting':''}">
+    <img class="ally" src="${sprite(id,s.avatar)}" alt="${esc(label(id))}">
+    ${id===turn.actor && turn.action==='guard'?'<i class="ward" aria-hidden="true"></i>':''}
+  </span>`).join('');
+  return `<div class="battle${s.run.done?' active':''}" data-move="${turn.action}">
+    <div class="encounter"><span>${t('Волна','Wave')} ${String(turn.wave).padStart(2,'0')}</span>
+      <span>${t(foe.ru,foe.en)}</span></div>
+    <div class="formation">${allies}</div>
+    <div class="quarry ${foe.id}"><img src="${foe.url}" alt="${t(foe.ru,foe.en)}">
+      <i class="hit ${turn.action}" aria-hidden="true"></i></div>
+  </div>`;
+}
 function exercise(){ const l=lesson(), x=step(), e=byId(x.entry);
  let body='';
  if(s.run.done){ const b=battle(s.party,s.run.index,s.levels); body=`<h2>${t('Верно!','Correct!')}</h2><p>${esc(label(b.actor))} · ${({support:t('Поддержка','Support'),guard:t('Защита','Guard'),slash:t('Удар','Strike'),signal:t('Сигнал','Signal'),dash:t('Рывок','Dash')})[b.action]}</p>${btn('next',t('Дальше','Next'),'','primary')}`; }

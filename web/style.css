@@ -30,11 +30,7 @@ input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:48
 .feedback{border-inline-start:3px solid var(--leaf);padding:.55rem .85rem;background:#e6ecdf;color:#234936}.feedback:empty{display:none}
 .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.hero-grid .card{padding:.5rem;margin:0}
 img.portrait,.portrait img{display:block;width:100%;object-fit:cover;object-position:center 25%;border-radius:.45rem}.portrait{max-width:100%}
-.battle{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;gap:0;min-height:clamp(8.5rem,39vw,13rem);padding:.6rem 5%;color:#fff3d4;background:#434b64 url("./art/night.svg") center bottom/cover no-repeat;border-bottom:3px solid #ae976c}
-.battle::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,#1821274d);pointer-events:none;z-index:-1}
 .ally{display:inline-block;width:clamp(42px,16vw,86px);height:auto;object-fit:contain;filter:drop-shadow(0 2px 1px #17202f88)}
-.enemy{display:inline-flex;align-items:center;justify-content:center;min-width:2.6rem;min-height:2.9rem;margin-inline-start:auto;border-radius:70% 22% 54% 36%;background:radial-gradient(circle at 34% 45%,#f3d9a8 0 4%,transparent 5%),radial-gradient(circle at 57% 47%,#f3d9a8 0 4%,transparent 5%),linear-gradient(145deg,#8e778b,#352e48 70%);box-shadow:inset -3px -4px 0 #292b3d;filter:drop-shadow(0 7px 4px #23293877)}
-.battle.active .ally{animation:lunge .42s ease-out both}@keyframes lunge{45%{transform:translate(8px,-5px) rotate(3deg)}}
 .dock{position:sticky;bottom:0;z-index:3;display:flex;align-items:stretch;justify-content:space-around;gap:2px;padding:.3rem .25rem max(.3rem,env(safe-area-inset-bottom));background:#f8f6ed;border-top:1px solid #bbbfae;box-shadow:0 -4px 16px #2c382b0f}
 .dock button{flex:1;min-width:0;background:none;color:#515e54;border:0;border-bottom:2px solid transparent;border-radius:.35rem;padding:.45rem .12rem;font-size:clamp(.65rem,2.5vw,.79rem);overflow-wrap:anywhere}
 .dock [aria-current=page]{color:#1b513a;background:#e4ecdf;border-bottom-color:var(--leaf)}
@@ -55,7 +51,6 @@ img.portrait,.portrait img{display:block;width:100%;object-fit:cover;object-posi
 #welcome .portrait{aspect-ratio:4/4.7;object-position:center;margin-bottom:.4rem}
 input[type=radio]{accent-color:var(--leaf)}
 #welcome .primary{width:100%}
-.battle .chip{position:absolute;inset:.65rem auto auto .85rem;background:#1f293de8;border-color:#b8a88a;color:#fff4d6;letter-spacing:.03em}
 .enemy{font-size:0}.tiles .choice{width:auto}.journal>button+button,.hero-grid button+button{margin:.4rem 0 0 .25rem}
 .hero-grid h2{margin-top:.5rem;font-size:1.25rem}
 blockquote{border-inline-start:2px solid #9aab94;margin:1rem 0;padding:.3rem 1rem;color:#43594c}
@@ -67,5 +62,34 @@ blockquote{border-inline-start:2px solid #9aab94;margin:1rem 0;padding:.3rem 1re
 .character{position:relative}.view-art{border:0;background:none;width:100%;padding:0}
 .rarity{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.Rare{color:#31577b}.Epic{color:#704789}.Legendary{color:#805706}
 .viewer{background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:12px;width:min(90vw,500px);text-align:center}.viewer img{width:100%;max-height:68dvh;object-fit:contain;animation:breathe 5s ease-in-out infinite alternate}.viewer::backdrop{background:#0b1528cc}@keyframes breathe{to{transform:scale(.982)}}
-.battle .hound{margin-left:auto;width:20%;max-height:90px;object-fit:contain}.battle .ally{width:min(14%,70px)}.battle.active .ally:not(.acting){animation:none}.hit{display:none}.active .hit{display:block;position:absolute;right:9%;bottom:22%;width:32px;height:7px;transform:rotate(-30deg);background:#ffd199;box-shadow:0 0 12px #fa823c;animation:flash .4s both}.active .hit.guard{left:31%;right:auto;width:6px;height:45px;background:#a9edd3}.active .hit.signal{border:2px solid #c5adec;background:none;border-radius:50%;height:28px}.active .hit.slash{background:#ffdf91;box-shadow:0 0 15px 6px #f57a28}@keyframes flash{0%,100%{opacity:0}40%{opacity:1}}
 .battle+.journal h1{font:600 clamp(1.02rem,4.3vw,1.3rem)/1.4 system-ui,sans-serif;letter-spacing:0;margin:.9rem 0;color:#455549}.battle+.journal h2.german{font-size:clamp(2rem,8vw,3rem);margin-block:.65rem}
+
+/* One quiet theatrical stage. The floor anchoring and contact shadows belong to
+   the wrappers so that sprites can move without moving their shadows. */
+.battle{position:relative;isolation:isolate;overflow:hidden;height:clamp(8.7rem,40vw,13rem);flex:none;
+  background:#24334c url('./art/patrol/station.webp') center 62%/cover no-repeat;border-bottom:2px solid #aa9161}
+.battle::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#131b3075,transparent 36%,#10213912 63%,#15202b4d);pointer-events:none}
+.encounter{position:absolute;inset:.45rem .65rem auto;display:flex;align-items:center;justify-content:space-between;
+  color:#fff0d3;font-size:.67rem;font-weight:650;letter-spacing:.045em}
+.encounter span{padding:.15rem .45rem;border:1px solid #c9a76e85;background:#142134dc;border-radius:4px}
+.formation{position:absolute;bottom:7%;left:2%;width:65%;height:64%;display:flex;align-items:flex-end}
+.fighter{position:relative;display:grid;align-items:end;justify-items:center;min-width:0;height:100%;width:36%;flex:0 1 36%}
+.fighter:nth-child(even){height:96%;bottom:3%}
+.fighter::before,.quarry::before{content:"";position:absolute;bottom:0;left:12%;width:76%;height:9%;
+  border-radius:50%;background:#0b1528b8;filter:blur(2px);pointer-events:none}
+.battle .ally,.quarry img{position:relative;display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 1px 1px #11192a88)}
+.quarry{position:absolute;right:2%;bottom:8%;width:29%;height:61%}.quarry.wraith{bottom:13%;height:66%}.quarry.alpha{height:68%;width:31%}
+.battle.active .acting .ally{animation:strike-step .42s ease-in-out both;transform-origin:center bottom}
+.battle.active[data-move=guard] .acting .ally{animation-name:brace}
+.battle.active:not([data-move=guard]) .quarry img{animation:impact .42s ease-out both}
+.hit,.ward{pointer-events:none;position:absolute;opacity:0}
+.hit{left:10%;top:52%;height:4px;width:62%;transform:rotate(-30deg);background:#fff3ce;box-shadow:0 0 7px 3px #efa756}
+.hit.signal{height:46%;width:54%;border:2px solid #dec6fa;border-radius:50%;background:none;box-shadow:0 0 8px #dda4f1}
+.hit.slash{background:#fff4ab;box-shadow:0 0 6px 3px #ff7125,0 0 15px 4px #f75325}
+.ward{right:1%;top:29%;height:59%;width:36%;border-right:3px solid #b0fbe0;border-radius:50%;background:linear-gradient(90deg,transparent,#a1f7cc55)}
+.active .hit:not(.guard),.active .ward{animation:spark .42s ease-out both}
+@keyframes strike-step{0%,100%{transform:none}25%{transform:translateX(-2px) rotate(-3deg)}52%{transform:translate(12px,-3px) rotate(4deg)}}
+@keyframes brace{38%{transform:translateX(3px) rotate(-5deg)}}
+@keyframes impact{0%,47%,100%{transform:none}63%{transform:translate(5px,-2px) rotate(4deg);filter:brightness(1.35)}}
+@keyframes spark{0%,35%,100%{opacity:0}55%{opacity:1}}
+@media(max-height:530px){.battle{height:6.5rem}}
