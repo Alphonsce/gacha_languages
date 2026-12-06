@@ -74,3 +74,9 @@ test('battle rotates party members independently of learning state', () => {
   assert.deepEqual(battle(party,3),{actor:'radio',action:'signal',wave:2});
   assert.deepEqual(battle([],0),battle(['hero'],0));
 });
+
+test('EXP levels and attackers improve combat distance only', ()=>{
+  const weak=battle(['hero'],4,{hero:1}), strong=battle(['hero'],4,{hero:4});
+  assert.ok(strong.wave>weak.wave);
+  assert.ok(battle(['welder'],4,{welder:1}).wave>weak.wave);
+});

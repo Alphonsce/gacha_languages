@@ -62,3 +62,10 @@ blockquote{border-inline-start:2px solid #9aab94;margin:1rem 0;padding:.3rem 1re
 .dock button::before{display:block;line-height:1;font-family:Georgia,serif;font-size:1.15rem;margin-bottom:.15rem}
 .dock [data-value=journal]::before{content:"▤"}.dock [data-value=dictionary]::before{content:"Aa";font-size:.98rem}.dock [data-value=party]::before{content:"♙"}.dock [data-value=settings]::before{content:"⚙"}
 #app{display:flex;flex-direction:column;padding-bottom:0}#app>.dock{margin-top:auto}
+#welcome fieldset{display:block}#welcome .hero-grid{display:grid;grid-template-columns:1fr 1fr}
+#welcome .portrait{height:clamp(128px,22dvh,200px);object-fit:cover;object-position:50% 20%;display:block}
+.character{position:relative}.view-art{border:0;background:none;width:100%;padding:0}
+.rarity{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.Rare{color:#31577b}.Epic{color:#704789}.Legendary{color:#805706}
+.viewer{background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:12px;width:min(90vw,500px);text-align:center}.viewer img{width:100%;max-height:68dvh;object-fit:contain;animation:breathe 5s ease-in-out infinite alternate}.viewer::backdrop{background:#0b1528cc}@keyframes breathe{to{transform:scale(.982)}}
+.battle .hound{margin-left:auto;width:20%;max-height:90px;object-fit:contain}.battle .ally{width:min(14%,70px)}.battle.active .ally:not(.acting){animation:none}.hit{display:none}.active .hit{display:block;position:absolute;right:9%;bottom:22%;width:32px;height:7px;transform:rotate(-30deg);background:#ffd199;box-shadow:0 0 12px #fa823c;animation:flash .4s both}.active .hit.guard{left:31%;right:auto;width:6px;height:45px;background:#a9edd3}.active .hit.signal{border:2px solid #c5adec;background:none;border-radius:50%;height:28px}.active .hit.slash{background:#ffdf91;box-shadow:0 0 15px 6px #f57a28}@keyframes flash{0%,100%{opacity:0}40%{opacity:1}}
+.battle+.journal h1{font:600 clamp(1.02rem,4.3vw,1.3rem)/1.4 system-ui,sans-serif;letter-spacing:0;margin:.9rem 0;color:#455549}.battle+.journal h2.german{font-size:clamp(2rem,8vw,3rem);margin-block:.65rem}

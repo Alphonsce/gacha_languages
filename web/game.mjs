@@ -69,9 +69,20 @@ export function finishDaily(state, dateKey) {
   return true;
 }
 
-export function battle(party, stepIndex) {
+export function battle(party, stepIndex, levels) {
   const members = party.filter(id => Object.hasOwn(actions, id));
   const step = Number.isSafeInteger(stepIndex) && stepIndex >= 0 ? stepIndex : 0;
   const actor = members[step % members.length] ?? 'hero';
-  return {actor, wave:1 + Math.floor(step / 3), action:actions[actor]};
+  let wave = 1 + Math.floor(step / 3);
+  if (levels) {
+    // Abstract cleared distance: recruited attackers and EXP advance combat only.
+    const strength = {hero:1, teacher:1, welder:3, radio:2, courier:2};
+    let distance = 0;
+    for (let turn=0; turn<=step; turn++) {
+      const unit=members[turn % members.length] ?? 'hero';
+      distance += strength[unit] + Math.max(0,(levels[unit] || 1)-1);
+    }
+    wave = 1 + Math.floor(distance/5);
+  }
+  return {actor, wave, action:actions[actor]};
 }

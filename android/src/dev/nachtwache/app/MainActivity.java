@@ -19,7 +19,7 @@ public final class MainActivity extends Activity {
     static final String PAGE = "https://" + HOST + "/index.html";
     private WebView web;
     private TextToSpeech speech;
-    private Voice german;
+    private volatile Voice german;
     private PermissionRequest pending;
     private boolean foreground;
     private static final String MIC = PermissionRequest.RESOURCE_AUDIO_CAPTURE;
@@ -103,6 +103,7 @@ public final class MainActivity extends Activity {
     }
 
     public final class Narration {
+        @JavascriptInterface public boolean available() { return german != null; }
         @JavascriptInterface public void speak(String text, int voice) {
             if (text == null || text.isEmpty() || text.length() > 512) return;
             runOnUiThread(() -> {
